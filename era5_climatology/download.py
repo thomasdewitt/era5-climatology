@@ -35,7 +35,7 @@ def _is_complete(path: Path) -> bool:
     try:
         import cfgrib  # local import so download.py can run before cfgrib is healthy
 
-        cfgrib.open_file(str(path)).close()
+        cfgrib.open_file(str(path))
         return True
     except Exception as exc:
         log.warning("existing file %s failed cfgrib open (%s); will re-download", path, exc)
