@@ -1,0 +1,31 @@
+[project]
+name = "era5-climatology"
+version = "0.1.0"
+description = "ERA5 monthly-means wind climatology on a 100 m altitude grid, 1995-2025."
+requires-python = ">=3.11"
+dependencies = [
+    "cdsapi>=0.7.4",
+    "xarray>=2024.6.0",
+    "cfgrib>=0.9.11",
+    "eccodes>=2.37",
+    "eccodeslib>=2.37",
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "netCDF4>=1.7",
+    "tqdm>=4.66",
+    "matplotlib>=3.9",
+]
+
+[project.scripts]
+era5-download     = "era5_climatology.download:main"
+era5-climatology  = "era5_climatology.climatology:main"
+era5-interpolate  = "era5_climatology.interpolate:main"
+era5-verify       = "era5_climatology.verify:main"
+era5-pipeline     = "era5_climatology.pipeline:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["era5_climatology"]
