@@ -140,7 +140,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Download ERA5 pressure-level monthly means.")
     parser.add_argument("--vars", nargs="+", choices=list(VARIABLES),
                         default=list(VARIABLES),
-                        help="Variables to download (default: u, v, z).")
+                        help="Variables to download (default: all registered variables).")
     parser.add_argument("--years", nargs="+", type=int, default=YEARS,
                         help=f"Years to download (default: {YEARS[0]}-{YEARS[-1]}).")
     args = parser.parse_args(argv)

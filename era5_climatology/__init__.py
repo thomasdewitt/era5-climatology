@@ -13,10 +13,20 @@ YEARS = list(range(1995, 2026))
 
 # CDS variable name -> (cfgrib shortName in decoded GRIB, short filename stem)
 VARIABLES = {
-    "u_component_of_wind": ("u", "u"),
-    "v_component_of_wind": ("v", "v"),
-    "geopotential":        ("z", "z"),
+    "u_component_of_wind":                 ("u",    "u"),
+    "v_component_of_wind":                 ("v",    "v"),
+    "geopotential":                        ("z",    "z"),
+    "temperature":                         ("t",    "t"),
+    "specific_humidity":                   ("q",    "q"),
+    "specific_cloud_ice_water_content":    ("ciwc", "ciwc"),
+    "specific_cloud_liquid_water_content": ("clwc", "clwc"),
+    "specific_rain_water_content":         ("crwc", "crwc"),
+    "specific_snow_water_content":         ("cswc", "cswc"),
 }
+
+# Subset processed by the existing climatology + altitude-interpolation stages.
+# New variables above are downloaded but not auto-processed.
+WIND_VARIABLES = ("u_component_of_wind", "v_component_of_wind", "geopotential")
 
 PRESSURE_LEVELS = [
     "1000", "975", "950", "925", "900", "875", "850", "825", "800", "775",

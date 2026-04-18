@@ -10,7 +10,7 @@ import numpy as np
 import xarray as xr
 from tqdm import tqdm
 
-from . import CLIM_DIR, CLIMATOLOGY_SPAN, RAW_DIR, VARIABLES, YEARS
+from . import CLIM_DIR, CLIMATOLOGY_SPAN, RAW_DIR, VARIABLES, WIND_VARIABLES, YEARS
 
 log = logging.getLogger("era5.climatology")
 
@@ -118,7 +118,7 @@ def run(variables: list[str], years: list[int]) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Average ERA5 monthly means into a climatology.")
     parser.add_argument("--vars", nargs="+", choices=list(VARIABLES),
-                        default=list(VARIABLES))
+                        default=list(WIND_VARIABLES))
     parser.add_argument("--years", nargs="+", type=int, default=YEARS)
     args = parser.parse_args(argv)
 

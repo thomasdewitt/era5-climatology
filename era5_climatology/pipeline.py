@@ -4,7 +4,7 @@ import argparse
 import logging
 import sys
 
-from . import YEARS, VARIABLES
+from . import YEARS, VARIABLES, WIND_VARIABLES
 from . import climatology, download, interpolate, verify
 
 
@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     if "download" not in args.skip:
         download.run(list(VARIABLES), YEARS)
     if "climatology" not in args.skip:
-        climatology.run(list(VARIABLES), YEARS)
+        climatology.run(list(WIND_VARIABLES), YEARS)
     if "interpolate" not in args.skip:
         interpolate.run(lat_chunk=args.lat_chunk)
     if "verify" not in args.skip:
