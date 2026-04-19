@@ -4,7 +4,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CLIM_DIR = DATA_DIR / "climatology"
-FINAL_PATH = DATA_DIR / "era5_wind_climatology_1995-2025.nc"
 
 OROGRAPHY_PATH = RAW_DIR / "orography.grib"
 OROGRAPHY_DATASET = "reanalysis-era5-single-levels-monthly-means"
@@ -24,9 +23,9 @@ VARIABLES = {
     "specific_snow_water_content":         ("cswc", "cswc"),
 }
 
-# Subset processed by the existing climatology + altitude-interpolation stages.
-# New variables above are downloaded but not auto-processed.
-WIND_VARIABLES = ("u_component_of_wind", "v_component_of_wind", "geopotential")
+# Variables re-projected onto the altitude grid. Geopotential is the vertical
+# coordinate itself, so interpolating it back onto altitude is redundant.
+INTERPOLATE_VARIABLES = tuple(v for v in VARIABLES if v != "geopotential")
 
 PRESSURE_LEVELS = [
     "1000", "975", "950", "925", "900", "875", "850", "825", "800", "775",
@@ -43,3 +42,8 @@ G0 = 9.80665  # m/s^2, standard gravity for geopotential-height conversion
 TARGET_ALTITUDE_M = list(range(0, 40001, 100))  # 401 levels
 
 CLIMATOLOGY_SPAN = f"{YEARS[0]}-{YEARS[-1]}"
+
+
+def final_path(stem: str) -> Path:
+    """Location of the altitude-interpolated climatology NetCDF for one variable."""
+    return DATA_DIR / f"era5_{stem}_climatology_{CLIMATOLOGY_SPAN}.nc"

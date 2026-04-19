@@ -11,10 +11,10 @@ import xarray as xr
 from . import (
     CLIM_DIR,
     CLIMATOLOGY_SPAN,
-    FINAL_PATH,
     G0,
     REPO_ROOT,
     VARIABLES,
+    final_path,
 )
 
 log = logging.getLogger("era5.verify")
@@ -23,9 +23,10 @@ VERIFY_DIR = REPO_ROOT / "verify"
 
 
 def _open_final() -> xr.Dataset:
-    if not FINAL_PATH.exists():
-        raise FileNotFoundError(f"{FINAL_PATH} not found; run era5-interpolate first")
-    return xr.open_dataset(FINAL_PATH)
+    path = final_path("u")
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found; run era5-interpolate first")
+    return xr.open_dataset(path)
 
 
 def _open_pressure_climatology() -> xr.Dataset:
